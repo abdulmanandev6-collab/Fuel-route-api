@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+db.sqlite3
+.claude/
+# Large GeoNames dumps used only by the offline cache builder.
+scripts/geonames/
+.DS_Store

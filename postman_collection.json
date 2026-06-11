@@ -1,0 +1,76 @@
+{
+  "info": {
+    "name": "Fuel Route API",
+    "description": "Optimal fuel-stop routing across the USA (500 mi range, 10 mpg).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://127.0.0.1:8011" }
+  ],
+  "item": [
+    {
+      "name": "Route by place names (Chicago -> Houston)",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/api/route?start=Chicago, IL&finish=Houston, TX",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "route"],
+          "query": [
+            { "key": "start", "value": "Chicago, IL" },
+            { "key": "finish", "value": "Houston, TX" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Route without geometry (smaller payload)",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/api/route?start=Seattle, WA&finish=Miami, FL&geometry=false",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "route"],
+          "query": [
+            { "key": "start", "value": "Seattle, WA" },
+            { "key": "finish", "value": "Miami, FL" },
+            { "key": "geometry", "value": "false" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Route by coordinates (skips geocoding)",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/api/route?start_lat=39.7392&start_lon=-104.9903&finish_lat=38.8339&finish_lon=-104.8214",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "route"],
+          "query": [
+            { "key": "start_lat", "value": "39.7392" },
+            { "key": "start_lon", "value": "-104.9903" },
+            { "key": "finish_lat", "value": "38.8339" },
+            { "key": "finish_lon", "value": "-104.8214" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Route via POST (JSON body)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"start\": \"Los Angeles, CA\",\n  \"finish\": \"Denver, CO\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/route",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "route"]
+        }
+      }
+    }
+  ]
+}
